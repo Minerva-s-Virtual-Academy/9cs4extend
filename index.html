@@ -1,0 +1,269 @@
+<div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333333; max-width: 900px; margin: auto; padding: 20px;">
+
+    <!-- HEADER SECTION -->
+    <header style="border-bottom: 3px solid #007BA6; padding-bottom: 10px; margin-bottom: 25px;">
+        <h1 style="color: #007BA6; margin-bottom: 5px;">Weeks 3 &amp; 4 Extension: Advanced Data Representation &amp; Compression</h1>
+        <p style="color: #00796B; font-weight: bold; font-style: italic; margin-top: 0;">Instruction: Complete this self-guided module to extend your knowledge beyond the core syllabus. (Est. Time: 30+ mins)</p>
+    </header>
+
+    <!-- 1. ADVANCED CONCEPTS: REAL-WORLD DATA & COMPRESSION -->
+    <section style="margin-bottom: 35px;">
+        <h2 style="color: #007BA6;">1. Advanced Key Concepts</h2>
+        <p>In real-world computer systems, media files are rarely limited to small 8-bit graphics or mono sound clips. Modern digital media uses higher resolutions, multiple channels, and data compression techniques to manage file sizes.</p>
+
+        <!-- CONCEPT BOX 1: TRUE COLOUR & STEREO SOUND -->
+        <div style="background-color: #ffffff; border: 1px solid #007BA6; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+            <h3 style="color: #007BA6; margin-top: 0;">A. True Colour &amp; Stereo Audio</h3>
+            
+            <ul style="line-height: 1.8; margin-bottom: 15px;">
+                <li><strong style="color: #C62828;">24-bit True Colour</strong>: Modern screens combine 8 bits for Red, 8 bits for Green, and 8 bits for Blue (RGB). This provides $2^{24} = 16,777,216$ unique colours per pixel.</li>
+                <li><strong style="color: #C62828;">Stereo Audio</strong>: Sound recorded across two separate channels (Left and Right) to create spatial depth. To calculate stereo file sizes, simply multiply the final size by <strong style="color: #C62828;">2</strong>.</li>
+            </ul>
+
+            <div style="background-color: #eef7fa; padding: 15px; border-radius: 6px; border-left: 4px solid #007BA6;">
+                <h4 style="margin-top: 0; color: #007BA6; font-size: 15px;">Advanced Formula Quick Reference</h4>
+                <p style="margin-bottom: 5px; font-size: 14px;"><strong>Stereo Sound Size (bits)</strong> = $\text{Sample Rate (Hz)} \times \text{Bit Depth (bits)} \times \text{Duration (seconds)} \times 2$</p>
+                <p style="margin: 0; font-size: 14px;"><strong>Unit Conversion Chain:</strong> $\text{Bits} \xrightarrow{\div 8} \text{Bytes} \xrightarrow{\div 1024} \text{Kibibytes (KiB)} \xrightarrow{\div 1024} \text{Mebibytes (MiB)}$</p>
+            </div>
+        </div>
+
+        <!-- CONCEPT BOX 2: COMPRESSION TECHNIQUES -->
+        <div style="background-color: #ffffff; border: 1px solid #007BA6; border-radius: 8px; padding: 20px;">
+            <h3 style="color: #007BA6; margin-top: 0;">B. Data Compression: Lossy vs Lossless</h3>
+            <p>Raw media files take up huge amounts of storage and broadband bandwidth. <strong style="color: #C62828;">Compression</strong> reduces file size to make files easier to store and stream.</p>
+
+            <div style="overflow-x: auto; margin-top: 15px;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; border: 2px solid #007BA6; font-size: 14px;">
+                    <thead>
+                        <tr style="background-color: #007BA6; color: #ffffff;">
+                            <th style="padding: 10px; border: 1px solid #007BA6;">Compression Type</th>
+                            <th style="padding: 10px; border: 1px solid #007BA6;">How It Works</th>
+                            <th style="padding: 10px; border: 1px solid #007BA6;">Pros &amp; Cons</th>
+                            <th style="padding: 10px; border: 1px solid #007BA6;">Common Formats</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background-color: #ffffff;">
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong style="color: #C62828;">Lossless Compression</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Reduces file size without losing any original data (e.g. replacing repeated data patterns). The original file can be reconstructed perfectly.</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong style="color: #00796B;">+</strong> Zero quality loss.<br><strong style="color: #C62828;">-</strong> Smaller reduction in file size.</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">PNG (images)<br>FLAC (audio)<br>ZIP (files)</td>
+                        </tr>
+                        <tr style="background-color: #f9f9f9;">
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong style="color: #C62828;">Lossy Compression</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Permanently removes data that the human eye or ear cannot easily detect (e.g. ultra-high audio frequencies or subtle colour variations).</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong style="color: #00796B;">+</strong> Dramatic file size reduction.<br><strong style="color: #C62828;">-</strong> Slight, permanent loss of detail.</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">JPEG (images)<br>MP3 (audio)<br>MP4 (video)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4 style="color: #007BA6; margin-top: 20px;">Run-Length Encoding (RLE) Example</h4>
+            <p><strong>Run-Length Encoding</strong> is a form of lossless compression that looks for consecutive repeating data ("runs") and stores them as a single count and value pair.</p>
+            
+            <div style="background-color: #f9f9f9; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 14px; border: 1px solid #ccc;">
+                <strong>Uncompressed Data (12 bytes):</strong> W W W W W B B B W W W W<br>
+                <strong>RLE Compressed Data (6 bytes):</strong> 5W 3B 4W <span style="color: #00796B; font-family: sans-serif; font-size: 13px;">(5 White, 3 Black, 4 White) &rarr; <strong>50% space saved!</strong></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. INTERACTIVE EXTENSION WORKBENCH -->
+    <section style="margin-bottom: 35px;">
+        <h2 style="color: #007BA6;">2. Extension Workbench: Advanced Calculations</h2>
+        <p style="color: #00796B; font-weight: 600;">Instruction: Solve these real-world data representation challenges. Enter your answers and click "Verify Calculation" for detailed step-by-step feedback.</p>
+
+        <!-- CHALLENGE 1: FULL HD IMAGE -->
+        <div style="background-color: #ffffff; border: 1px solid #007BA6; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+            <h3 style="color: #007BA6; margin-top: 0;">Challenge 1: Full HD 24-bit True Colour Image</h3>
+            <p style="font-size: 14px; margin-bottom: 12px;">
+                A standard Full HD wallpaper has a resolution of <strong style="color: #C62828;">1920 &times; 1080 pixels</strong> and uses <strong style="color: #C62828;">24-bit True Colour</strong> depth.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; font-weight: bold; font-size: 13px; margin-bottom: 4px;">a) Total Size in Bits:</label>
+                    <input type="number" id="c1_bits" placeholder="1920 x 1080 x 24" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 100%; box-sizing: border-box;">
+                </div>
+                <div>
+                    <label style="display: block; font-weight: bold; font-size: 13px; margin-bottom: 4px;">b) Total Size in Bytes:</label>
+                    <input type="number" id="c1_bytes" placeholder="Total Bits ÷ 8" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 100%; box-sizing: border-box;">
+                </div>
+                <div>
+                    <label style="display: block; font-weight: bold; font-size: 13px; margin-bottom: 4px;">c) Size in Kibibytes (KiB):</label>
+                    <input type="number" id="c1_kib" placeholder="Total Bytes ÷ 1024" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 100%; box-sizing: border-box;">
+                </div>
+            </div>
+
+            <button onclick="checkChallenge1()" style="background-color: #007BA6; color: #ffffff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 14px;">Verify Challenge 1</button>
+            <div id="c1_feedback" style="margin-top: 15px; display: none;"></div>
+        </div>
+
+        <!-- CHALLENGE 2: STEREO CD AUDIO -->
+        <div style="background-color: #ffffff; border: 1px solid #007BA6; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+            <h3 style="color: #007BA6; margin-top: 0;">Challenge 2: CD-Quality Stereo Audio</h3>
+            <p style="font-size: 14px; margin-bottom: 12px;">
+                A CD-quality audio track is recorded at <strong style="color: #C62828;">44,100 Hz</strong> with a <strong style="color: #C62828;">16-bit bit depth</strong> in <strong style="color: #C62828;">Stereo (2 channels)</strong> for <strong style="color: #C62828;">60 seconds</strong>.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; font-weight: bold; font-size: 13px; margin-bottom: 4px;">a) Total Size in Bits:</label>
+                    <input type="number" id="c2_bits" placeholder="44100 x 16 x 60 x 2" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 100%; box-sizing: border-box;">
+                </div>
+                <div>
+                    <label style="display: block; font-weight: bold; font-size: 13px; margin-bottom: 4px;">b) Total Size in Bytes:</label>
+                    <input type="number" id="c2_bytes" placeholder="Total Bits ÷ 8" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 100%; box-sizing: border-box;">
+                </div>
+            </div>
+
+            <button onclick="checkChallenge2()" style="background-color: #007BA6; color: #ffffff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 14px;">Verify Challenge 2</button>
+            <div id="c2_feedback" style="margin-top: 15px; display: none;"></div>
+        </div>
+
+        <!-- CHALLENGE 3: RUN-LENGTH ENCODING PUZZLE -->
+        <div style="background-color: #ffffff; border: 1px solid #007BA6; border-radius: 8px; padding: 20px;">
+            <h3 style="color: #007BA6; margin-top: 0;">Challenge 3: Run-Length Encoding (RLE) Decoder</h3>
+            <p style="font-size: 14px; margin-bottom: 12px;">
+                An uncompressed 1-bit pixel row contains 16 pixels: <strong style="color: #C62828;">R R R R R R B B B B G G G G G G</strong><br>
+                <em>(Where R = Red, B = Blue, G = Green)</em>
+            </p>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; font-weight: bold; font-size: 13px; margin-bottom: 4px;">Enter the RLE Compressed representation (e.g. 2R3B4G):</label>
+                <input type="text" id="c3_rle" placeholder="Type compressed code here..." style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 100%; max-width: 300px; box-sizing: border-box;">
+            </div>
+
+            <button onclick="checkChallenge3()" style="background-color: #007BA6; color: #ffffff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 14px;">Verify RLE Compression</button>
+            <div id="c3_feedback" style="margin-top: 15px; display: none;"></div>
+        </div>
+    </section>
+
+    <!-- 3. DEEPER THINKING / DISCUSSION PUZZLES -->
+    <section style="margin-bottom: 35px;">
+        <h2 style="color: #007BA6;">3. Stretch &amp; Deepen</h2>
+        <p style="color: #00796B; font-weight: 600;">Instruction: Click on each scenario to reveal expert computing analysis and deepen your understanding.</p>
+
+        <div style="margin-bottom: 10px;">
+            <details style="background: #ffffff; border: 1px solid #007BA6; border-radius: 4px; padding: 10px; cursor: pointer;">
+                <summary style="font-weight: bold; color: #007BA6;">Scenario A: Why shouldn't sound recorded for telemedicine (e.g. digital stethoscopes) use lossy MP3 compression?</summary>
+                <p style="padding-top: 10px; margin-bottom: 0; border-top: 1px solid #eee; font-size: 14px;">
+                    <strong>Expert Explanation:</strong> Lossy compression algorithms like MP3 work by removing sound frequencies that the human ear doesn't normally notice. However, a heart murmur or lung irregularity occurs at subtle, specific frequencies. Lossy compression might strip out crucial medical diagnostic data, leading to a misdiagnosis. Medical audio must always use <strong>uncompressed audio or lossless compression (FLAC)</strong>.
+                </p>
+            </details>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            <details style="background: #ffffff; border: 1px solid #007BA6; border-radius: 4px; padding: 10px; cursor: pointer;">
+                <summary style="font-weight: bold; color: #007BA6;">Scenario B: Why does Run-Length Encoding (RLE) sometimes make a file LARGER instead of smaller?</summary>
+                <p style="padding-top: 10px; margin-bottom: 0; border-top: 1px solid #eee; font-size: 14px;">
+                    <strong>Expert Explanation:</strong> RLE relies on long runs of repeated identical values (e.g., <code>WWWWWWWW</code> becomes <code>8W</code>, saving 6 bytes). However, if an image has random noise or no repeating adjacent colours (e.g., <code>A B C D E F</code>), RLE converts it to <code>1A 1B 1C 1D 1E 1F</code>—doubling the data size! RLE is only efficient for simple graphics like logos and line art, not detailed photography.
+                </p>
+            </details>
+        </div>
+    </section>
+
+    <!-- EXTENSION COMPLETION BOX -->
+    <section style="background-color: #e0f2f1; padding: 20px; border-radius: 8px; border: 2px solid #00796B;">
+        <h3 style="color: #007BA6; margin-top: 0;">🎉 Extension Module Complete!</h3>
+        <p style="margin-bottom: 0;">Outstanding effort! You have mastered advanced file size calculations, True Colour graphics, stereo digitisation, and lossy vs lossless compression algorithms.</p>
+    </section>
+
+</div>
+
+<!-- INTERACTIVE JS VERIFICATION -->
+<script>
+    function displayFeedback(elId, isCorrect, htmlContent) {
+        const el = document.getElementById(elId);
+        el.style.display = "block";
+        el.style.padding = "12px 16px";
+        el.style.borderRadius = "6px";
+        el.style.lineHeight = "1.6";
+        el.style.fontSize = "14px";
+
+        if (isCorrect) {
+            el.style.backgroundColor = "#e8f5e9";
+            el.style.border = "1px solid #2e7d32";
+            el.style.color = "#1b5e20";
+            el.innerHTML = "<strong>✅ Correct! Masterful calculation.</strong><br>" + htmlContent;
+        } else {
+            el.style.backgroundColor = "#ffebee";
+            el.style.border = "1px solid #c62828";
+            el.style.color = "#b71c1c";
+            el.innerHTML = "<strong>❌ Not quite right. Review the working below:</strong><br>" + htmlContent;
+        }
+    }
+
+    // Challenge 1 Check
+    function checkChallenge1() {
+        const bits = parseInt(document.getElementById('c1_bits').value, 10);
+        const bytes = parseInt(document.getElementById('c1_bytes').value, 10);
+        const kib = parseInt(document.getElementById('c1_kib').value, 10);
+
+        // 1920 * 1080 * 24 = 49,766,400 bits
+        // 49,766,400 / 8 = 6,220,800 Bytes
+        // 6,220,800 / 1024 = 6,075 KiB
+        const bitsOk = (bits === 49766400);
+        const bytesOk = (bytes === 6220800);
+        const kibOk = (kib === 6075);
+
+        if (bitsOk && bytesOk && kibOk) {
+            displayFeedback('c1_feedback', true,
+                "• <strong>Bits:</strong> 1920 × 1080 × 24 = <strong>49,766,400 bits</strong>.<br>" +
+                "• <strong>Bytes:</strong> 49,766,400 ÷ 8 = <strong>6,220,800 Bytes</strong>.<br>" +
+                "• <strong>KiB:</strong> 6,220,800 ÷ 1024 = <strong>6,075 KiB</strong> (~5.93 MiB)."
+            );
+        } else {
+            displayFeedback('c1_feedback', false,
+                "1. Multiply resolution by 24 bits: 1920 × 1080 × 24 = <strong>49,766,400 bits</strong> " + (bitsOk ? "✓" : "❌") + "<br>" +
+                "2. Divide total bits by 8 for Bytes: 49,766,400 ÷ 8 = <strong>6,220,800 Bytes</strong> " + (bytesOk ? "✓" : "❌") + "<br>" +
+                "3. Divide Bytes by 1024 for KiB: 6,220,800 ÷ 1024 = <strong>6,075 KiB</strong> " + (kibOk ? "✓" : "❌")
+            );
+        }
+    }
+
+    // Challenge 2 Check
+    function checkChallenge2() {
+        const bits = parseInt(document.getElementById('c2_bits').value, 10);
+        const bytes = parseInt(document.getElementById('c2_bytes').value, 10);
+
+        // 44100 * 16 * 60 * 2 = 84,672,000 bits
+        // 84,672,000 / 8 = 10,584,000 Bytes
+        const bitsOk = (bits === 84672000);
+        const bytesOk = (bytes === 10584000);
+
+        if (bitsOk && bytesOk) {
+            displayFeedback('c2_feedback', true,
+                "• <strong>Bits:</strong> 44,100 Hz × 16 bits × 60s × 2 channels = <strong>84,672,000 bits</strong>.<br>" +
+                "• <strong>Bytes:</strong> 84,672,000 ÷ 8 = <strong>10,584,000 Bytes</strong> (~10.09 MiB)."
+            );
+        } else {
+            displayFeedback('c2_feedback', false,
+                "Remember to include the <strong>2 stereo channels</strong>!<br>" +
+                "1. Bits: 44,100 × 16 × 60 × 2 = <strong>84,672,000 bits</strong> " + (bitsOk ? "✓" : "❌") + "<br>" +
+                "2. Bytes: 84,672,000 ÷ 8 = <strong>10,584,000 Bytes</strong> " + (bytesOk ? "✓" : "❌")
+            );
+        }
+    }
+
+    // Challenge 3 Check
+    function checkChallenge3() {
+        const rleVal = document.getElementById('c3_rle').value.trim().toUpperCase().replace(/\s+/g, '');
+
+        // 6R 4B 6G
+        if (rleVal === "6R4B6G" || rleVal === "6R,4B,6G" || rleVal === "6R 4B 6G") {
+            displayFeedback('c3_feedback', true,
+                "<strong>6R4B6G</strong> represents 6 Red pixels, 4 Blue pixels, and 6 Green pixels. The original 16 characters are reduced to 6 characters, achieving a <strong>62.5% reduction</strong> in data!"
+            );
+        } else {
+            displayFeedback('c3_feedback', false,
+                "Count each consecutive run of identical colour letters:<br>" +
+                "• 6 Red pixels &rarr; <strong>6R</strong><br>" +
+                "• 4 Blue pixels &rarr; <strong>4B</strong><br>" +
+                "• 6 Green pixels &rarr; <strong>6G</strong><br>" +
+                "Expected answer: <strong>6R4B6G</strong>"
+            );
+        }
+    }
+</script>
